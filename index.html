@@ -1,0 +1,285 @@
+Асадбек, [16.09.2025 23:33]
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Frilisnce — Асадбек</title>
+<style>
+:root{
+  --bg:#0b0b0b;
+  --card-bg:rgba(0,0,0,0.45);
+  --muted:#dcdcdc;
+  --accent1:#6a0dad;
+  --accent2:#ff3b3b;
+  --accent3:#1e90ff;
+  --radius:12px;
+  --glow-blur:18px;
+  --glow-opacity:0.92;
+  --stagger-delay:70; /* ms */
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased}
+body{background:url('https://plus.unsplash.com/premium_photo-1663100722417-6e36673fe0ed?w=1600&auto=format&fit=crop&q=60') center/cover no-repeat fixed}
+
+/* header / nav */
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(0,0,0,0.56);position:sticky;top:0;z-index:130}
+header h2{margin:0;font-size:20px;font-weight:700}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+
+.btn{
+  position:relative;display:inline-block;padding:9px 16px;border-radius:18px;color:#fff;text-decoration:none;cursor:pointer;
+  overflow:visible;font-weight:700;border:0;background:transparent;transition:transform .18s ease;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;border-radius:18px;z-index:1;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+  background-size:200% 100%;animation:shift 5s linear infinite;
+}
+.btn span{position:relative;z-index:2;display:inline-block;padding:3px 6px}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* layout */
+main{min-height:calc(100vh - 120px);padding:36px 20px;max-width:1200px;margin:0 auto}
+section{max-width:1200px;margin:0 auto 48px;padding:0 6px}
+h1,h2{margin:0 0 12px 0;font-weight:700;text-shadow:2px 2px 6px rgba(0,0,0,0.6)}
+p{margin:0 0 12px 0;color:var(--muted);line-height:1.45}
+
+/* section show/hide + stagger reveal */
+section.page{display:none;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+section.page.active{display:block;opacity:1;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .38s ease,transform .38s ease}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+
+/* hero */
+.hero{background:rgba(0,0,0,0.45);padding:18px;border-radius:12px;margin-top:12px}
+.hero h1{font-size:24px}
+.hero .sub{color:var(--muted);margin-top:8px}
+
+/* grid & cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card, .service-item, .portfolio-item, .price-card, .review{
+  background:var(--card-bg);border-radius:var(--radius);overflow:visible;position:relative;transition:transform .25s ease,box-shadow .25s ease;
+}
+/* images */
+.card img, .service-item img, .portfolio-item img{width:100%;height:160px;object-fit:cover;display:block;border-top-left-radius:var(--radius);border-top-right-radius:var(--radius)}
+
+/* scale on hover */
+.card:hover, .service-item:hover, .portfolio-item:hover, .price-card:hover, .review:hover{
+  transform: translateY(-8px) scale(1.035);
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* BRIGHT EDGE GLOW (only border) */
+.glow-edge::after{
+  content:"";position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px;border-radius:calc(var(--radius) + 8px);
+  background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));
+  filter:blur(var(--glow-blur));opacity:0;z-index:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+}
+.glow-edge:hover::after{opacity:var(--glow-opacity);transform:scale(1.02)}
+/* ensure content sits above glow */
+.glow-edge > *{position:relative;z-index:2}
+
+/* service specifics */
+.service-item img{height:160px}
+.service-desc, .pdesc{padding:14px;color:var(--muted)}
+.price-card{padding:14px}
+.review{display:flex;gap:12px;align-items:center;padding:12px}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover}
+
+/* action buttons (telegram/order) */
+.action-btn{display:inline-block;padding:8px 14px;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;position:relative;overflow:visible;margin-top:8px}
+.action-btn::before{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(90deg,var(--accent1),var(--accent2),var(--accent3));background-size:200% 100%;z-index:1;animation:shift 5s linear infinite}
+.action-btn span{position:relative;z-index:2;padding:3px 6px}
+
+/* small screens */
+@media (max-width:900px){main{padding:28px 14px}}
+@media (max-width:600px){
+  header{padding:10px}
+  .hero h1{font-size:20px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+
+/* nav active visual */
+nav a.active{box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+</style>
+</head>
+<body>
+<header>
+  <h2>Frilisnce</h2>
+  <nav aria-label="Главное меню">
+    <a class="btn" href="#main"><span>Главное</span></a>
+    <a class="btn" href="#services"><span>Услуги</span></a>
+    <a class="btn" href="#portfolio"><span>Примеры работ</span></a>
+    <a class="btn" href="#pricing"><span>Стоимость</span></a>
+    <a class="btn" href="#reviews"><span>Отзывы</span></a>
+    <a class="btn" href="#contacts"><span>Контакты</span></a>
+  </nav>
+</header>
+
+<main>
+  <section id="main" class="page">
+    <div class="hero container-visible">
+      <h1 class="reveal">Привет — я Асадбек, фрилансер по веб-дизайну</h1>
+      <p class="sub reveal">Создаю сайты (лендинги, корпоративные страницы, простые магазины) и графику. Мне 13 лет, я учу программирование и английский и уже делаю заказы для клиентов.</p>
+      <h3 class="reveal">Как работаю</h3>
+      <p class="reveal">1) Вы присылаете задачу → 2) Я делаю макет → 3) Согласуем правки → 4) Верстаю и сдаю проект.</p>
+      <p class="reveal"><a class="action-btn" href="https://t.me/Asadbek_friliance" target="_blank"><span>Связаться в Telegram</span></a></p>
+    </div>
+  </section>
+
+  <section id="services" class="page">
+    <h2 class="reveal">Наши услуги</h2>
+    <p class="reveal">Цены ориентировочные — точную сумму и сроки обсудим по задаче.</p>
+    <div class="grid">
+      <div class="service-item glow-edge reveal">
+        <img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg" alt="">
+        <div class="service-desc">
+          <h3>Дизайн сайтов</h3>
+          <p>Адаптивные макеты лендингов и сайтов.</p>
+          <p><strong>от $30</strong></p>
+          <a class="action-btn" href="https://t.me/Asadbek_friliance" target="_blank"><span>Заказать услугу</span></a>
+        </div>
+      </div>
+
+      <div class="service-item glow-edge reveal">
+        <img src="https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg" alt="">
+        <div class="service-desc">
+          <h3>UI/UX Дизайн</h3>
+          <p>Прототипы и дизайн-системы.</p>
+          <p><strong>от $60</strong></p>
+          <a class="action-btn" href="https://t.me/Asadbek_friliance" target="_blank"><span>Заказать услугу</span></a>
+        </div>
+      </div>
+
+      <div class="service-item glow-edge reveal">
+        <img src="https://images.pexels.com/photos/1766604/pexels-photo-1766604.jpeg" alt="">
+        <div class="service-desc">
+          <h3>Графический дизайн</h3>
+          <p>Логотипы, баннеры, визуалы.</p>
+          <p><strong>от $20</strong></p>
+          <a class="action-btn" href="https://t.me/Asadbek_friliance" target="_blank"><span>Заказать услугу</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="page">
+    <h2 class="reveal">Примеры работ</h2>
+    <p class="reveal">Временно примеры макетов — позже заменим на твои скриншоты.</p>
+    <div class="grid">
+      <div class="portfolio-item glow-edge reveal">
+        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600&auto=format&fit=crop&q=60" alt="">
+
+Асадбек, [16.09.2025 23:33]
+<div class="pdesc"><h4>Веб-дизайн — лендинг</h4><p>Адаптивный лендинг с CTA.</p></div>
+      </div>
+      <div class="portfolio-item glow-edge reveal">
+        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&auto=format&fit=crop&q=60" alt="">
+        <div class="pdesc"><h4>Интерфейс</h4><p>Панель управления — чистый UI.</p></div>
+      </div>
+      <div class="portfolio-item glow-edge reveal">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=60" alt="">
+        <div class="pdesc"><h4>Мобильный UI</h4><p>Прототип приложения.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="page">
+    <h2 class="reveal">Стоимость услуг</h2>
+    <p class="reveal">Примерные ориентиры — точная цена обсуждается индивидуально.</p>
+    <div class="grid">
+      <div class="price-card glow-edge reveal"><h3>Лендинг</h3><p>Дизайн + адаптив</p><div class="price-amount">$50</div></div>
+      <div class="price-card glow-edge reveal"><h3>Сайт-визитка</h3><p>Многостраничный сайт</p><div class="price-amount">$120</div></div>
+      <div class="price-card glow-edge reveal"><h3>Интернет-магазин</h3><p>Каталог + корзина</p><div class="price-amount">$300</div></div>
+    </div>
+  </section>
+
+  <section id="reviews" class="page">
+    <h2 class="reveal">Отзывы</h2>
+    <div class="grid">
+      <div class="review glow-edge reveal">
+        <img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nLOZiVoOnOY9sRG6PEfbeJQZgNEc94Ld_-R0YhapW-QHpFlNNHtQIwpPu8VJKX5wVYKg=s88" alt="">
+        <div><p><em>Отличная работа! Быстро и качественно.</em></p><strong>— Анна П.</strong></div>
+      </div>
+      <div class="review glow-edge reveal">
+        <img class="avatar" src="https://yt3.ggpht.com/ytc/AIdro_nLOZiVoOnOY9sRG6PEfbeJQZgNEc94Ld_-R0YhapW-QHpFlNNHtQIwpPu8VJKX5wVYKg=s88" alt="">
+        <div><p><em>Рекомендую — всё по брифу.</em></p><strong>— Светлана И.</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts" class="page">
+    <h2 class="reveal">Контакты</h2>
+    <div class="contacts">
+      <div class="contact-item reveal">📞 <strong>+998 (91) 407-07-70</strong></div>
+      <div class="contact-item reveal">💬 <a class="action-btn" href="https://t.me/Asadbek_friliance" target="_blank"><span>Asadbek_friliance</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer><p>© 2025 Асадбек — Frilisnce</p></footer>
+
+<script>
+(function(){
+  const sections = Array.from(document.querySelectorAll('section.page'));
+  const navLinks = Array.from(document.querySelectorAll('nav a.btn'));
+
+  function hideAll(){
+    sections.forEach(s=>s.classList.remove('active'));
+  }
+
+  function staggerReveal(section){
+    const items = Array.from(section.querySelectorAll('.reveal'));
+    items.forEach(it=>it.classList.remove('revealed'));
+    items.forEach((it, idx)=>{
+      setTimeout(()=> it.classList.add('revealed'), idx * parseInt(getComputedStyle(document.documentElement).getPropertyValue('--stagger-delay') || 70));
+    });
+  }
+
+  function showSection(id, pushState=true){
+    if(!id) id = 'main';
+    const target = sections.find(s=>s.id === id) || sections[0];
+    hideAll();
+    target.classList.add('active');
+    // highlight nav
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+target.id));
+    try { window.scrollTo({top:0, behavior:'smooth'}); } catch(e){ window.scrollTo(0,0); }
+    // reveal children with stagger
+    setTimeout(()=> staggerReveal(target), 60);
+    if(pushState){
+      try { history.pushState(null, '', '#'+target.id); } catch(e){ location.hash = '#'+target.id; }
+    }
+  }
+
+
+navLinks.forEach(link=>{
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const href = this.getAttribute('href') || '#main';
+      const id = href.startsWith('#') ? href.slice(1) : href;
+      showSection(id, true);
+    });
+    // keyboard activate
+    link.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+    });
+  });
+
+  // initial load
+  document.addEventListener('DOMContentLoaded', function(){
+    const start = location.hash ? location.hash.replace('#','') : 'main';
+    showSection(start, false);
+  });
+
+  // handle browser back/forward
+  window.addEventListener('popstate', function(){
+    const id = location.hash ? location.hash.replace('#','') : 'main';
+    showSection(id, false);
+  });
+
+})();
+</script>
+</body>
+</html>
